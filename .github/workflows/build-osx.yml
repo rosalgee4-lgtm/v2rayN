@@ -29,10 +29,7 @@ jobs:
       release_tag: ${{ inputs.release_tag }}
     secrets: inherit
 
-  # Runs after the dmg jobs so that only one macOS job waits for a runner at a time.
   build-aot:
-    needs: dmg
-    if: ${{ !cancelled() && !failure() }}
     uses: ./.github/workflows/build.yml
     with:
       target: macos
@@ -53,10 +50,10 @@ jobs:
     if: inputs.release_tag != ''
     needs: build
     strategy:
-      max-parallel: 1
       matrix:
         arch: [ x64, arm64 ]
-    runs-on: macos-latest
+    # Apple-silicon hosted runners kept leaving these jobs unclaimed; Intel ones cross-build arm64.
+    runs-on: macos-15-intel
     env:
       Arch: |-
         ${{

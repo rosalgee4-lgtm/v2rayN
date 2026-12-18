@@ -19,14 +19,13 @@ jobs:
   build:
     name: build x64 arm64
     strategy:
-      # This account gets one macOS runner at a time; parallel macOS jobs time out unclaimed.
-      max-parallel: ${{ inputs.target == 'macos' && 1 || 2 }}
       matrix:
         arch: [ x64, arm64 ]
+    # macOS uses Intel runners: Apple-silicon hosted runners kept leaving jobs unclaimed.
     runs-on: |-
       ${{
         case(
-          inputs.target == 'macos', 'macos-latest',
+          inputs.target == 'macos', 'macos-15-intel',
           inputs.target == 'linux', 'ubuntu-24.04',
           inputs.target == 'windows', 'windows-latest',
           'ubuntu-latest'
