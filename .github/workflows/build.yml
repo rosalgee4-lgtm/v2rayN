@@ -19,6 +19,8 @@ jobs:
   build:
     name: build x64 arm64
     strategy:
+      # This account gets one macOS runner at a time; parallel macOS jobs time out unclaimed.
+      max-parallel: ${{ inputs.target == 'macos' && 1 || 2 }}
       matrix:
         arch: [ x64, arm64 ]
     runs-on: |-
