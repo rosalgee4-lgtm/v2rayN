@@ -14,8 +14,9 @@ on:
         type: boolean
         default: false
     secrets:
+      # Passed on to upload-sign.yml, which releases unsigned files without it.
       GPG_PRIVATE_KEY:
-        required: true
+        required: false
 
 permissions:
   contents: write
