@@ -46,6 +46,12 @@ public record ProtocolExtraItem
     public int? InsecureConcurrency { get; init; }
     public bool? NaiveQuic { get; init; }
 
+    // snell
+    public int? SnellVersion { get; init; }
+    public string? SnellObfs { get; init; }
+    public string? SnellObfsHost { get; init; }
+    public bool? SnellUdp { get; init; }
+
     // MASQUE
     public string? MasquePath { get; init; }
     public string? MasqueHeaders { get; init; }

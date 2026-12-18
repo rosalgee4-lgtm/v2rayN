@@ -916,6 +916,51 @@ namespace ServiceLib.Resx {
         }
         
         /// <summary>
+        ///   查找类似 Add [Juicity] 的本地化字符串。
+        /// </summary>
+        public static string menuAddJuicityServer {
+            get {
+                return ResourceManager.GetString("menuAddJuicityServer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Add [Snell] 的本地化字符串。
+        /// </summary>
+        public static string menuAddSnellServer {
+            get {
+                return ResourceManager.GetString("menuAddSnellServer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Snell version 的本地化字符串。
+        /// </summary>
+        public static string TbSnellVersion {
+            get {
+                return ResourceManager.GetString("TbSnellVersion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Obfuscation 的本地化字符串。
+        /// </summary>
+        public static string TbSnellObfs {
+            get {
+                return ResourceManager.GetString("TbSnellObfs", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Obfuscation host 的本地化字符串。
+        /// </summary>
+        public static string TbSnellObfsHost {
+            get {
+                return ResourceManager.GetString("TbSnellObfsHost", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 Add Policy Group 的本地化字符串。
         /// </summary>
         public static string menuAddPolicyGroupServer {

@@ -21,6 +21,10 @@ public static class CoreConfigHandler
                 _ => await GenerateClientCustomConfig(node, fileName)
             };
         }
+        else if (node.ConfigType.IsExternalCoreType())
+        {
+            result = ExternalCoreConfigService.GenerateClientConfig(node);
+        }
         else if (context.RunCoreType == ECoreType.sing_box)
         {
             result = new CoreConfigSingboxService(context).GenerateClientConfigContent();

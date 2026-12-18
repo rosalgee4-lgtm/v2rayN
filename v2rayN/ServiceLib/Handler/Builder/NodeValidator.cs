@@ -51,6 +51,12 @@ public class NodeValidator
             return;
         }
 
+        if (item.ConfigType.IsExternalCoreType() && coreType != item.ConfigType.ExternalCoreType())
+        {
+            v.Error(string.Format(ResUI.MsgCoreNotSupportProtocol, coreType.ToString(), item.ConfigType));
+            return;
+        }
+
         // Basic Property Validation
         v.Assert(!item.Address.IsNullOrEmpty(), string.Format(ResUI.MsgInvalidProperty, ResUI.TbAddress));
         v.Assert(item.Port is > 0 and <= 65535, string.Format(ResUI.MsgInvalidProperty, ResUI.TbPort));
@@ -107,6 +113,20 @@ public class NodeValidator
                     !string.IsNullOrEmpty(protocolExtra.SsMethod) &&
                     Global.SsSecuritiesInSingbox.Contains(protocolExtra.SsMethod),
                     string.Format(ResUI.MsgInvalidProperty, ResUI.TbSecurity3));
+                break;
+
+            case EConfigType.Juicity:
+                v.Assert(!item.Username.IsNullOrEmpty() && Utils.IsGuidByParse(item.Username),
+                    string.Format(ResUI.MsgInvalidProperty, ResUI.TbId));
+                v.Assert(!item.Password.IsNullOrEmpty(), string.Format(ResUI.MsgInvalidProperty, ResUI.TbId3));
+                break;
+
+            case EConfigType.Snell:
+                v.Assert(!item.Password.IsNullOrEmpty(), string.Format(ResUI.MsgInvalidProperty, ResUI.TbId3));
+                v.Assert(protocolExtra.SnellVersion is null or (>= 1 and <= 5),
+                    string.Format(ResUI.MsgInvalidProperty, "version"));
+                v.Assert(Global.SnellObfsModes.Contains(protocolExtra.SnellObfs ?? string.Empty),
+                    string.Format(ResUI.MsgInvalidProperty, "obfs"));
                 break;
         }
 

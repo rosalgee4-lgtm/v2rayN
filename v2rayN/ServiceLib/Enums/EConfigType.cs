@@ -16,6 +16,8 @@ public enum EConfigType
     Naive = 12,
     Outbound = 13,
     MASQUE = 14,
+    Juicity = 15,
+    Snell = 16,
     PolicyGroup = 101,
     ProxyChain = 102,
 }

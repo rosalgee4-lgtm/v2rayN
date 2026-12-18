@@ -170,7 +170,7 @@ public class CoreConfigContextBuilder
     /// </summary>
     public static async Task<CoreConfigContextBuilderAllResult> BuildAll(Config config, ProfileItem node)
     {
-        var mainResult = await Build(config, node);
+        var mainResult = await Build(config, WithExternalCorePort(node));
         if (!mainResult.Success)
         {
             return new CoreConfigContextBuilderAllResult(mainResult, null);
@@ -286,7 +286,7 @@ public class CoreConfigContextBuilder
     {
         var result = NodeValidatorResult.Empty();
 
-        if (node.Subid.IsNullOrEmpty() || node.ConfigType == EConfigType.Custom)
+        if (node.Subid.IsNullOrEmpty() || node.ConfigType == EConfigType.Custom || node.ConfigType.IsExternalCoreType())
         {
             return (null, result);
         }
@@ -534,6 +534,22 @@ public class CoreConfigContextBuilder
     }
 
     /// <summary>
+    ///     An external-core node always runs behind the regular core, so it gets a free loopback
+    ///     port for its listener; the copy keeps the stored profile untouched.
+    /// </summary>
+    private static ProfileItem WithExternalCorePort(ProfileItem node)
+    {
+        if (!node.ConfigType.IsExternalCoreType())
+        {
+            return node;
+        }
+        var copy = JsonUtils.DeepCopy(node)!;
+        copy.CoreType = node.ConfigType.ExternalCoreType();
+        copy.PreSocksPort = Utils.GetFreePort(AppManager.Instance.GetLocalPort(EInboundProtocol.socks) + 20);
+        return copy;
+    }
+
+    /// <summary>
     /// Get a SOCKS server profile for pre-SOCKS functionality
     /// Used when TUN mode is enabled or when a custom config has a pre-SOCKS port
     /// </summary>
@@ -546,6 +562,7 @@ public class CoreConfigContextBuilder
         ProfileItem? itemSocks = null;
         var enableLegacyProtect = config.TunModeItem.EnableLegacyProtect;
         if (node.ConfigType != EConfigType.Custom
+            && !node.ConfigType.IsExternalCoreType()
             && coreType != ECoreType.sing_box
             && config.TunModeItem.EnableTun
             && enableLegacyProtect)
@@ -558,7 +575,7 @@ public class CoreConfigContextBuilder
                 Port = AppManager.Instance.GetLocalPort(EInboundProtocol.socks)
             };
         }
-        else if (node.ConfigType == EConfigType.Custom
+        else if ((node.ConfigType == EConfigType.Custom || node.ConfigType.IsExternalCoreType())
             && node.PreSocksPort is > 0 and <= 65535)
         {
             var customPreCoreType = AppManager.Instance.GetCoreType(null, EConfigType.Custom);

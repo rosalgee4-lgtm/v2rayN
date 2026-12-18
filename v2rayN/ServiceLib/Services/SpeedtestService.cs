@@ -129,11 +129,22 @@ public class SpeedtestService(Config config, Func<SpeedTestResult, Task> updateF
         }
     }
 
+    /// <summary>
+    /// Speed tests run every node inside one Xray or sing-box config, which cannot carry a protocol
+    /// on its own core; a plain TCP ping still applies to Snell, which listens on TCP.
+    /// </summary>
+    private static bool IsTestable(ESpeedActionType actionType, EConfigType configType)
+    {
+        return !configType.IsExternalCoreType()
+               || (actionType == ESpeedActionType.Tcping && configType == EConfigType.Snell);
+    }
+
     private async Task<List<ServerTestItem>> GetClearItem(ESpeedActionType actionType, List<ProfileItem> selecteds)
     {
         var lstSelected = new List<ServerTestItem>(selecteds.Count);
         var ids = selecteds.Where(it => !it.IndexId.IsNullOrEmpty()
             && it.ConfigType != EConfigType.Custom
+            && IsTestable(actionType, it.ConfigType)
             && (it.ConfigType.IsComplexType() || it.Port > 0))
             .Select(it => it.IndexId)
             .ToList();
@@ -141,7 +152,7 @@ public class SpeedtestService(Config config, Func<SpeedTestResult, Task> updateF
         for (var i = 0; i < selecteds.Count; i++)
         {
             var it = selecteds[i];
-            if (it.ConfigType == EConfigType.Custom)
+            if (it.ConfigType == EConfigType.Custom || !IsTestable(actionType, it.ConfigType))
             {
                 continue;
             }

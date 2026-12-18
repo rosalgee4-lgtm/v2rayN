@@ -1734,6 +1734,21 @@
   <data name="menuAddNaiveServer" xml:space="preserve">
     <value>Добавить сервер [NaïveProxy]</value>
   </data>
+  <data name="menuAddJuicityServer" xml:space="preserve">
+    <value>Добавить [Juicity]</value>
+  </data>
+  <data name="menuAddSnellServer" xml:space="preserve">
+    <value>Добавить [Snell]</value>
+  </data>
+  <data name="TbSnellVersion" xml:space="preserve">
+    <value>Версия Snell</value>
+  </data>
+  <data name="TbSnellObfs" xml:space="preserve">
+    <value>Обфускация</value>
+  </data>
+  <data name="TbSnellObfsHost" xml:space="preserve">
+    <value>Хост обфускации</value>
+  </data>
   <data name="TbInsecureConcurrency" xml:space="preserve">
     <value>Небезопасная конкурентность (Insecure Concurrency)</value>
   </data>

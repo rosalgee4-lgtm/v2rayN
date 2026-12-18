@@ -106,6 +106,24 @@ public static class Extension
         return configType is EConfigType.PolicyGroup or EConfigType.ProxyChain;
     }
 
+    /// <summary>
+    /// Protocols run by their own core behind a loopback port that Xray or sing-box fronts.
+    /// </summary>
+    public static bool IsExternalCoreType(this EConfigType configType)
+    {
+        return configType is EConfigType.Juicity or EConfigType.Snell;
+    }
+
+    public static ECoreType ExternalCoreType(this EConfigType configType)
+    {
+        return configType switch
+        {
+            EConfigType.Juicity => ECoreType.juicity,
+            EConfigType.Snell => ECoreType.mihomo,
+            _ => throw new ArgumentOutOfRangeException(nameof(configType), configType, null),
+        };
+    }
+
     public static bool IsComplexType(this EConfigType configType)
     {
         return configType is EConfigType.Custom or EConfigType.Outbound or EConfigType.PolicyGroup or EConfigType.ProxyChain;

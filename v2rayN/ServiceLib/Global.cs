@@ -248,7 +248,9 @@ public class Global
         { EConfigType.TUIC, "tuic://" },
         { EConfigType.WireGuard, "wireguard://" },
         { EConfigType.Anytls, "anytls://" },
-        { EConfigType.Naive, "naive://" }
+        { EConfigType.Naive, "naive://" },
+        { EConfigType.Juicity, "juicity://" },
+        { EConfigType.Snell, "snell://" },
     };
 
     public static readonly Dictionary<EConfigType, string> ProtocolTypes = new()
@@ -265,6 +267,8 @@ public class Global
         { EConfigType.Anytls, "anytls" },
         { EConfigType.Naive, "naive" },
         { EConfigType.MASQUE, "masque" },
+        { EConfigType.Juicity, "juicity" },
+        { EConfigType.Snell, "snell" },
     };
 
     public static readonly List<string> VmessSecurities =
@@ -658,6 +662,17 @@ public class Global
         "new_reno",
         "bbr"
     ];
+
+    public static readonly List<string> JuicityCongestionControls =
+    [
+        "bbr",
+        "cubic",
+        "new_reno"
+    ];
+
+    public static readonly List<string> SnellVersions = ["1", "2", "3", "4", "5"];
+
+    public static readonly List<string> SnellObfsModes = ["", "http", "tls"];
 
     public static readonly List<string> NaiveCongestionControls =
     [

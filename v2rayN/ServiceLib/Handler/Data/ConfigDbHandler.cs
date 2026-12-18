@@ -73,6 +73,8 @@ public static class ConfigDbHandler
             EConfigType.Anytls => await AddAnytlsServer(item),
             EConfigType.Naive => await AddNaiveServer(item),
             EConfigType.MASQUE => await AddMasqueServer(item),
+            EConfigType.Juicity => await AddJuicityServer(item),
+            EConfigType.Snell => await AddSnellServer(item),
             _ => -1,
         };
         return ret;
@@ -759,6 +761,68 @@ public static class ConfigDbHandler
             profileItem.StreamSecurity = Global.StreamSecurity;
         }
         if (profileItem.Password.IsNullOrEmpty())
+        {
+            return -1;
+        }
+        await AddServerCommon(profileItem, toFile);
+        return 0;
+    }
+
+    /// <summary>
+    /// Add or edit a Juicity server; it runs on juicity-client behind the regular core.
+    /// </summary>
+    public static async Task<int> AddJuicityServer(ProfileItem profileItem, bool toFile = true)
+    {
+        profileItem.ConfigType = EConfigType.Juicity;
+        profileItem.CoreType = ECoreType.juicity;
+
+        profileItem.Address = profileItem.Address.TrimEx();
+        profileItem.Username = profileItem.Username.TrimEx();
+        profileItem.Password = profileItem.Password.TrimEx();
+        profileItem.Network = string.Empty;
+        profileItem.Fingerprint = string.Empty;
+        profileItem.Alpn = string.Empty;
+        profileItem.StreamSecurity = Global.StreamSecurity;
+
+        var congestionControl = profileItem.GetProtocolExtra().CongestionControl;
+        if (!Global.JuicityCongestionControls.Contains(congestionControl ?? string.Empty))
+        {
+            congestionControl = Global.JuicityCongestionControls.First();
+        }
+        profileItem.SetProtocolExtra(profileItem.GetProtocolExtra() with { CongestionControl = congestionControl });
+
+        if (profileItem.Username.IsNullOrEmpty() || profileItem.Password.IsNullOrEmpty())
+        {
+            return -1;
+        }
+        await AddServerCommon(profileItem, toFile);
+        return 0;
+    }
+
+    /// <summary>
+    /// Add or edit a Snell server; it runs on mihomo behind the regular core.
+    /// </summary>
+    public static async Task<int> AddSnellServer(ProfileItem profileItem, bool toFile = true)
+    {
+        profileItem.ConfigType = EConfigType.Snell;
+        profileItem.CoreType = ECoreType.mihomo;
+
+        profileItem.Address = profileItem.Address.TrimEx();
+        profileItem.Password = profileItem.Password.TrimEx();
+        profileItem.Network = string.Empty;
+        profileItem.StreamSecurity = string.Empty;
+
+        var extra = profileItem.GetProtocolExtra();
+        var obfs = extra.SnellObfs.NullIfEmpty();
+        profileItem.SetProtocolExtra(extra with
+        {
+            SnellObfs = obfs,
+            SnellObfsHost = obfs == null ? null : extra.SnellObfsHost.TrimEx().NullIfEmpty(),
+        });
+
+        if (profileItem.Password.IsNullOrEmpty()
+            || !Global.SnellObfsModes.Contains(obfs ?? string.Empty)
+            || extra.SnellVersion is not (null or (>= 1 and <= 5)))
         {
             return -1;
         }
@@ -1507,6 +1571,8 @@ public static class ConfigDbHandler
                 EConfigType.Anytls => await AddAnytlsServer(profileItem, false),
                 EConfigType.Naive => await AddNaiveServer(profileItem, false),
                 EConfigType.MASQUE => await AddMasqueServer(profileItem, false),
+                EConfigType.Juicity => await AddJuicityServer(profileItem, false),
+                EConfigType.Snell => await AddSnellServer(profileItem, false),
                 _ => -1,
             };
 
@@ -1538,7 +1604,7 @@ public static class ConfigDbHandler
         // These protocols always use TLS; their StreamSecurity is only defaulted later, when the server is added.
         var useTls = !string.IsNullOrEmpty(profileItem.StreamSecurity)
             || profileItem.ConfigType is EConfigType.Trojan or EConfigType.Hysteria2 or EConfigType.TUIC
-                or EConfigType.Anytls or EConfigType.Naive or EConfigType.MASQUE;
+                or EConfigType.Anytls or EConfigType.Naive or EConfigType.MASQUE or EConfigType.Juicity;
         if (useTls && profileItem.Sni.IsNullOrEmpty())
         {
             profileItem.Sni = domain;
@@ -1861,6 +1927,8 @@ public static class ConfigDbHandler
                     EConfigType.Anytls => await AddAnytlsServer(profileItem, false),
                     EConfigType.Naive => await AddNaiveServer(profileItem, false),
                     EConfigType.MASQUE => await AddMasqueServer(profileItem, false),
+                    EConfigType.Juicity => await AddJuicityServer(profileItem, false),
+                    EConfigType.Snell => await AddSnellServer(profileItem, false),
                     EConfigType.PolicyGroup or EConfigType.ProxyChain => await AddServerCommon(profileItem, false),
                     EConfigType.Outbound => await AddCustomOutboundServer(profileItem, true, false),
                     _ => -1,

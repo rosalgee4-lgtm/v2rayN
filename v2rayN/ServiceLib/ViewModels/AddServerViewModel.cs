@@ -88,6 +88,18 @@ public partial class AddServerViewModel : MyReactiveObject, ICloseable
     public partial bool NaiveQuic { get; set; }
 
     [Reactive]
+    public partial string SnellVersion { get; set; }
+
+    [Reactive]
+    public partial string SnellObfs { get; set; }
+
+    [Reactive]
+    public partial string SnellObfsHost { get; set; }
+
+    [Reactive]
+    public partial bool SnellUdp { get; set; }
+
+    [Reactive]
     public partial string HttpHeadersJson { get; set; }
 
     [Reactive]
@@ -414,6 +426,10 @@ public partial class AddServerViewModel : MyReactiveObject, ICloseable
         CongestionControl = protocolExtra.CongestionControl ?? string.Empty;
         InsecureConcurrency = protocolExtra.InsecureConcurrency > 0 ? protocolExtra.InsecureConcurrency : null;
         NaiveQuic = protocolExtra.NaiveQuic ?? false;
+        SnellVersion = protocolExtra.SnellVersion?.ToString() ?? "4";
+        SnellObfs = protocolExtra.SnellObfs ?? string.Empty;
+        SnellObfsHost = protocolExtra.SnellObfsHost ?? string.Empty;
+        SnellUdp = protocolExtra.SnellUdp ?? false;
         HttpHeadersJson = protocolExtra.HttpHeaders ?? string.Empty;
         Hy2RealmUrl = protocolExtra.Hy2RealmUrl ?? string.Empty;
         GeckoMinPacketSize = protocolExtra.GeckoMinPacketSize.ToInt();
@@ -592,6 +608,10 @@ public partial class AddServerViewModel : MyReactiveObject, ICloseable
             CongestionControl = CongestionControl.NullIfEmpty(),
             InsecureConcurrency = InsecureConcurrency > 0 ? InsecureConcurrency : null,
             NaiveQuic = NaiveQuic ? true : null,
+            SnellVersion = SelectedSource.ConfigType == EConfigType.Snell && int.TryParse(SnellVersion, out var snellVersion) ? snellVersion : null,
+            SnellObfs = SelectedSource.ConfigType == EConfigType.Snell ? SnellObfs.NullIfEmpty() : null,
+            SnellObfsHost = SelectedSource.ConfigType == EConfigType.Snell ? SnellObfsHost.NullIfEmpty() : null,
+            SnellUdp = SelectedSource.ConfigType == EConfigType.Snell && SnellUdp ? true : null,
             Hy2RealmUrl = realm?.ToUri().NullIfEmpty(),
             GeckoMinPacketSize = GeckoMinPacketSize > 0 ? GeckoMinPacketSize.ToString() : null,
             GeckoMaxPacketSize = GeckoMaxPacketSize > 0 ? GeckoMaxPacketSize.ToString() : null,

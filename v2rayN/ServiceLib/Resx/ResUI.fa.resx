@@ -1734,6 +1734,21 @@ The "Get Certificate" action may fail if a self-signed certificate is used or if
   <data name="menuAddNaiveServer" xml:space="preserve">
     <value>Add NaïveProxy</value>
   </data>
+  <data name="menuAddJuicityServer" xml:space="preserve">
+    <value>افزودن [Juicity]</value>
+  </data>
+  <data name="menuAddSnellServer" xml:space="preserve">
+    <value>افزودن [Snell]</value>
+  </data>
+  <data name="TbSnellVersion" xml:space="preserve">
+    <value>نسخه Snell</value>
+  </data>
+  <data name="TbSnellObfs" xml:space="preserve">
+    <value>مبهم‌سازی</value>
+  </data>
+  <data name="TbSnellObfsHost" xml:space="preserve">
+    <value>میزبان مبهم‌سازی</value>
+  </data>
   <data name="TbInsecureConcurrency" xml:space="preserve">
     <value>همزمانی ناامن</value>
   </data>

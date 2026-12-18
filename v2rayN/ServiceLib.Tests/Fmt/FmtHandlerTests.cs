@@ -19,6 +19,8 @@ public class FmtHandlerTests
         [EConfigType.WireGuard] = CreateWireguardProfile,
         [EConfigType.Anytls] = CreateAnytlsProfile,
         [EConfigType.Naive] = () => CreateNaiveProfile(false),
+        [EConfigType.Juicity] = CreateJuicityProfile,
+        [EConfigType.Snell] = CreateSnellProfile,
     };
 
     [Test]
@@ -426,6 +428,37 @@ public class FmtHandlerTests
 
         item.SetTransportExtra(new TransportExtraItem { RawHeaderType = Global.None, });
 
+        return item;
+    }
+
+    private static ProfileItem CreateJuicityProfile()
+    {
+        var item = new ProfileItem
+        {
+            ConfigType = EConfigType.Juicity,
+            Remarks = "juicity demo",
+            Address = "juicity.example",
+            Port = 8443,
+            Username = "01234567-89ab-cdef-0123-456789abcdef",
+            Password = "juicity-pass",
+            Sni = "sni.juicity.example",
+            StreamSecurity = Global.StreamSecurity,
+        };
+        item.SetProtocolExtra(new ProtocolExtraItem { CongestionControl = "bbr" });
+        return item;
+    }
+
+    private static ProfileItem CreateSnellProfile()
+    {
+        var item = new ProfileItem
+        {
+            ConfigType = EConfigType.Snell,
+            Remarks = "snell demo",
+            Address = "snell.example",
+            Port = 8443,
+            Password = "snell-psk",
+        };
+        item.SetProtocolExtra(new ProtocolExtraItem { SnellVersion = 4, SnellUdp = true });
         return item;
     }
 

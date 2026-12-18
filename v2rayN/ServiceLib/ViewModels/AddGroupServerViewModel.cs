@@ -111,7 +111,7 @@ public partial class AddGroupServerViewModel : MyReactiveObject, ICloseable
     public async Task AddChildAsync()
     {
         var profileSelectViewModel = new ProfilesSelectViewModel();
-        profileSelectViewModel.SetConfigTypeFilter([EConfigType.Custom], exclude: true);
+        profileSelectViewModel.SetConfigTypeFilter([EConfigType.Custom, EConfigType.Juicity, EConfigType.Snell], exclude: true);
         profileSelectViewModel.MultiSelect = true;
         var result = await AppManager.Instance.WindowDialog.ShowDialogAsync(profileSelectViewModel);
         if (result != true)

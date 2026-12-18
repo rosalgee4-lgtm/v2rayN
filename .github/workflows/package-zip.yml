@@ -82,6 +82,28 @@ jobs:
         name: ${{ steps.package-vars.outputs.build_artifact_name }}
         path: ${{ steps.package-vars.outputs.package_dir }}
 
+    # v2rayN-core-bin carries juicity-client only for Windows; Juicity nodes need it everywhere.
+    - name: Add juicity-client
+      shell: bash
+      env:
+        PACKAGE_DIR: ${{ steps.package-vars.outputs.package_dir }}
+      run: |
+        set -euo pipefail
+        case "${Target}-${Arch}" in
+          windows-64)    asset=juicity-windows-x86_64.zip ;;
+          windows-arm64) asset=juicity-windows-arm64.zip ;;
+          linux-64)      asset=juicity-linux-x86_64.zip ;;
+          linux-arm64)   asset=juicity-linux-arm64.zip ;;
+          macos-64)      asset=juicity-macos-x86_64.zip ;;
+          macos-arm64)   asset=juicity-macos-arm64.zip ;;
+          *) echo "no juicity build for ${Target}-${Arch}" >&2; exit 1 ;;
+        esac
+        wget -nv -O juicity.zip "https://github.com/juicity/juicity/releases/download/v0.5.0/${asset}"
+        mkdir -p "${PACKAGE_DIR}/bin/juicity"
+        unzip -j -o juicity.zip 'juicity-client*' -d "${PACKAGE_DIR}/bin/juicity"
+        chmod +x "${PACKAGE_DIR}"/bin/juicity/juicity-client*
+        rm -f juicity.zip
+
     - name: Get v2rayN-core-bin
       run: |
         wget -nv -O "${{ steps.package-vars.outputs.package_file }}" "https://github.com/2dust/v2rayN-core-bin/raw/refs/heads/master/v2rayN-$Target-$Arch.zip"

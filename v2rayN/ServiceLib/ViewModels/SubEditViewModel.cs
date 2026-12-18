@@ -123,7 +123,7 @@ public partial class SubEditViewModel : MyReactiveObject, ICloseable
     private async Task<ProfileItem?> SelectProfileAsync()
     {
         var profileSelectViewModel = new ProfilesSelectViewModel();
-        profileSelectViewModel.SetConfigTypeFilter([EConfigType.Custom], exclude: true);
+        profileSelectViewModel.SetConfigTypeFilter([EConfigType.Custom, EConfigType.Juicity, EConfigType.Snell], exclude: true);
         var result = await AppManager.Instance.WindowDialog.ShowDialogAsync(profileSelectViewModel);
         if (result != true)
         {

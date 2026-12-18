@@ -1719,6 +1719,21 @@
   <data name="menuAddNaiveServer" xml:space="preserve">
     <value>添加 [NaïveProxy]</value>
   </data>
+  <data name="menuAddJuicityServer" xml:space="preserve">
+    <value>添加 [Juicity]</value>
+  </data>
+  <data name="menuAddSnellServer" xml:space="preserve">
+    <value>添加 [Snell]</value>
+  </data>
+  <data name="TbSnellVersion" xml:space="preserve">
+    <value>Snell 版本</value>
+  </data>
+  <data name="TbSnellObfs" xml:space="preserve">
+    <value>混淆</value>
+  </data>
+  <data name="TbSnellObfsHost" xml:space="preserve">
+    <value>混淆主机</value>
+  </data>
   <data name="TbInsecureConcurrency" xml:space="preserve">
     <value>不安全并发</value>
   </data>

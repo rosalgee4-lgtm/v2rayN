@@ -139,6 +139,20 @@ public partial class AddServerWindow
                             this.Bind(ViewModel, vm => vm.Uot, v => v.togUotEnabled12.IsChecked).DisposeWith(currentTypeDisposables);
                             break;
 
+                        case EConfigType.Juicity:
+                            this.Bind(ViewModel, vm => vm.SelectedSource.Username, v => v.txtId15.Text).DisposeWith(currentTypeDisposables);
+                            this.Bind(ViewModel, vm => vm.SelectedSource.Password, v => v.txtSecurity15.Text).DisposeWith(currentTypeDisposables);
+                            this.Bind(ViewModel, vm => vm.CongestionControl, v => v.cmbCongestionControl15.SelectedValue).DisposeWith(currentTypeDisposables);
+                            break;
+
+                        case EConfigType.Snell:
+                            this.Bind(ViewModel, vm => vm.SelectedSource.Password, v => v.txtId16.Text).DisposeWith(currentTypeDisposables);
+                            this.Bind(ViewModel, vm => vm.SnellVersion, v => v.cmbSnellVersion16.SelectedValue).DisposeWith(currentTypeDisposables);
+                            this.Bind(ViewModel, vm => vm.SnellObfs, v => v.cmbSnellObfs16.SelectedValue).DisposeWith(currentTypeDisposables);
+                            this.Bind(ViewModel, vm => vm.SnellObfsHost, v => v.txtSnellObfsHost16.Text).DisposeWith(currentTypeDisposables);
+                            this.Bind(ViewModel, vm => vm.SnellUdp, v => v.togSnellUdp16.IsChecked).DisposeWith(currentTypeDisposables);
+                            break;
+
                         case EConfigType.MASQUE:
                             this.Bind(ViewModel, vm => vm.SelectedSource.Username, v => v.txtId14.Text).DisposeWith(currentTypeDisposables);
                             this.Bind(ViewModel, vm => vm.SelectedSource.Password, v => v.txtSecurity14.Text).DisposeWith(currentTypeDisposables);
@@ -303,6 +317,32 @@ public partial class AddServerWindow
                 togAllowInsecure.IsEnabled = false;
 
                 cmbCongestionControl12.ItemsSource = Global.NaiveCongestionControls;
+                break;
+
+            case EConfigType.Juicity:
+                gridJuicity.Visibility = Visibility.Visible;
+                sepa2.Visibility = Visibility.Collapsed;
+                gridTransport.Visibility = Visibility.Collapsed;
+                cmbCoreType.IsEnabled = false;
+                cmbFingerprint.IsEnabled = false;
+                cmbAlpn.IsEnabled = false;
+                gridFinalmask.Visibility = Visibility.Collapsed;
+                lstStreamSecurity.Remove(string.Empty);
+                profileItem.StreamSecurity = Global.StreamSecurity;
+
+                cmbCongestionControl15.ItemsSource = Global.JuicityCongestionControls;
+                break;
+
+            case EConfigType.Snell:
+                gridSnell.Visibility = Visibility.Visible;
+                sepa2.Visibility = Visibility.Collapsed;
+                gridTransport.Visibility = Visibility.Collapsed;
+                gridTls.Visibility = Visibility.Collapsed;
+                cmbCoreType.IsEnabled = false;
+                gridFinalmask.Visibility = Visibility.Collapsed;
+
+                cmbSnellVersion16.ItemsSource = Global.SnellVersions;
+                cmbSnellObfs16.ItemsSource = Global.SnellObfsModes;
                 break;
 
             case EConfigType.MASQUE:

@@ -132,7 +132,7 @@ public partial class CoreConfigV2rayService(CoreConfigContext context)
                 }
                 var actIndexId = context.ServerTestItemMap.GetValueOrDefault(it.IndexId, it.IndexId);
                 var item = context.AllProxiesMap.GetValueOrDefault(actIndexId);
-                if (item is null || item.ConfigType is EConfigType.Custom || !item.IsValid())
+                if (item is null || item.ConfigType is EConfigType.Custom || item.ConfigType.IsExternalCoreType() || !item.IsValid())
                 {
                     continue;
                 }
